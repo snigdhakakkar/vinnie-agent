@@ -1,0 +1,19 @@
+=== Session 1: first briefing ===
+Question: Plan next Friday's Acme client dinner. Priya, Dave, Sam and Marco are coming. Pick the venue, say what each guest should eat, and choose the wine, under $90 a bottle.
+
+--- VINNIE ---
+Darlings, my notebook was empty before today, so there's nothing to compare against yet. I've now saved everyone's notes from the documents you gave me.
+
+**A temptation to resist:** Marco loved the 2019 Barolo at Harbor & Vine, so going back there would be very tempting. But shellfish is cooked all through that kitchen, and Sam has a severe shellfish allergy and carries an EpiPen [venues/harbor-and-vine.md] [people/sam.md]. Luigi's is out too: they lost our booking and gave Dave food poisoning, and the committee has banned it [venues/luigis-trattoria.md]. The Gilded Fork is out as well, because its fixed seven-course menu is just what 9 of 11 of us called "too fancy" [lessons.md].
+
+**Venue: Casa Verde.** It's a relaxed taqueria with a private room for 12 and a strong vegetarian menu. Tacos are made to order, and the team voted tacos and margaritas their favourite [venues/casa-verde.md] [lessons.md]. One thing to do first: my notes say nothing about how Casa Verde handles shellfish. Before you book, call and ask them to keep shellfish away from Sam's food.
+
+**The menu (keep it under $85 a head)** [policies/entertainment-budget.md]:
+- **Priya:** mushroom or roasted-vegetable tacos. She's vegetarian, and the vegetarian menu is Casa Verde's strength [people/priya.md].
+- **Dave:** carne asada tacos with no cilantro, served simply. He hates cilantro and anything "deconstructed" [people/dave.md].
+- **Sam:** chicken or pork tacos, made and served well away from any shellfish. Sam has a severe allergy [people/sam.md].
+- **Marco:** braised beef or barbacoa tacos, to go with his wine below [people/marco.md].
+
+**Wine:** the **2019 Barolo, Piedmont, at $85**. That's Marco's favourite vintage, and it's under the $90 limit [people/marco.md]. For the table, add a **2023 Malbec from Mendoza at $22**, which suits tacos, and a **mezcal margarita pitcher at $35**.
+
+**Coming up:** Acme's partnership anniversary is 15 January [dates.md]. A bottle of that Barolo would make a lovely gift for Marco.

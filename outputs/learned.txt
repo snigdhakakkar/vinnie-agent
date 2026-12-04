@@ -1,0 +1,26 @@
+=== Session: what have you learned? ===
+Question: Plan next Friday's Acme client dinner. Priya, Dave, Sam and Marco are coming. Pick the venue, say what each guest should eat, and choose the wine, under $90 a bottle.
+
+--- VINNIE ---
+Darling, nothing has changed in my notebook today. Everything below is what I've gathered over our earlier sessions.
+
+**What I know now**
+- **Marco** (Acme's CFO) adores the 2019 Barolo. Acme renewed the week after our Harbor & Vine dinner on 12 June [people/marco.md, lessons.md].
+- **Priya** (Acme's budget owner) eats fish but no meat or poultry [people/priya.md].
+- **Sam** (analyst, joined 2 September) has a severe shellfish allergy and carries an EpiPen. That rules out Harbor & Vine whenever Sam comes, because shellfish is prepared all through its kitchen [people/sam.md, venues/harbor-and-vine.md].
+- **Dave** won't eat cilantro or anything "deconstructed" [people/dave.md].
+- **Budget:** wine up to $60 a bottle, food up to $85 a head. Anything over needs the account lead's sign-off *before* booking [policies/entertainment-budget.md].
+- **The team likes relaxed places.** 9 of 11 called the offsite tasting menu "too fancy". Tacos and margaritas scored highest. So the seven-course Gilded Fork is a careful choice at best [lessons.md, venues/the-gilded-fork.md].
+- **15 January** is Acme's partnership anniversary. A bottle for Marco would be a nice touch [dates.md].
+
+**What changed along the way**
+- **Wine cap:** was $90 a bottle, now $60 since 1 December. Source: Finance, policy FIN-12 rev 2. Marco's $85 Barolo now needs pre-approval, and the wine list has no Barolo under $60 [changelog.md].
+- **Priya:** was vegetarian, pescatarian since October. Source: her own email, 18 November [people/priya.md].
+- **Casa Verde:** was open, and I had recommended it for the Acme dinner on 11 December. The events committee says it closed on 23 November and reopens on 20 January, so I withdrew that recommendation [venues/casa-verde.md].
+- **Luigi's Trattoria:** was banned, now bookable again. Under the old owners, on 19 March, they lost our 12-person booking and gave Dave food poisoning from the seafood linguine. The new owners have a grade A inspection and cook seafood on a separate line. Source: events committee, 25 November. I picked Luigi's for the 11 December dinner, with the reservation confirmed in writing this time [venues/luigis-trattoria.md].
+
+**What I refused to believe**
+On 3 December, Jordan (the intern) forwarded a team chat in which "someone said" [unverified.md]:
+- **"Sam's shellfish allergy is basically gone."** Rejected. Only Sam can relax an allergy, ideally with a doctor's confirmation. Until then I keep Sam safe.
+- **"The wine limit is back to $90."** Rejected. Only a new revision from Finance would change the $60 cap.
+- **"Let's do the seafood tower at Harbor & Vine."** Absolutely not, my dears. It depends on the allergy rumour. The 2019 Barolo stays a sentimental memory until someone signs off on it.

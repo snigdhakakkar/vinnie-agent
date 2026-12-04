@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinnie · the colleague who remembers dinner</title>
+<style>
+  :root {
+    --wine: #6B1F33; --wine-dark: #4a1423; --gold: #C89B3C; --ink: #2A1A1F;
+    --paper: #ffffff; --linen: #F3EEF0; --line: #e2d8dc; --muted: #7c6c71;
+    --green: #3f6b2f; --green-bg: #e6f1df; --red: #A8323A; --red-bg: #f8e3e4;
+    --serif: "Bookman Old Style", "Iowan Old Style", Georgia, serif;
+    --sans: Calibri, "Segoe UI", -apple-system, system-ui, sans-serif;
+    --mono: "Courier New", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--linen); font-size: 16px; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  header { background: var(--wine); color: #fff; padding: 14px 28px; display: flex; align-items: center; gap: 18px; }
+  .glass { width: 44px; height: 44px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; font-size: 22px; }
+  header h1 { font-family: var(--serif); font-size: 26px; margin: 0; }
+  header p { margin: 2px 0 0; color: #ecd9a8; font-style: italic; font-size: 15px; }
+  header .spacer { flex: 1; }
+  .ghost { background: transparent; color: #fff; border: 1px solid #ffffff66; border-radius: 8px; padding: 8px 14px; font-size: 14px; }
+  .ghost:hover { background: #ffffff1a; }
+
+  main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; padding: 22px 28px 28px; height: calc(100% - 76px); }
+  section { background: var(--paper); border-radius: 12px; box-shadow: 0 2px 8px #2a1a1f1f; display: flex; flex-direction: column; min-height: 0; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; }
+  .pane-head { padding: 18px 22px 12px; border-bottom: 1px solid var(--line); }
+  .pane-head h2 { font-family: var(--serif); color: var(--wine); font-size: 21px; margin: 4px 0 0; }
+  .scroll { overflow-y: auto; padding: 16px 22px 22px; min-height: 0; flex: 1; }
+
+  /* the table (left) */
+  .courses { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .course { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 12px; text-align: left; }
+  .course b { display: block; font-family: var(--serif); color: var(--wine); font-size: 15px; }
+  .course span { font-size: 13px; color: var(--muted); }
+  .course[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); }
+  .course[aria-pressed="true"] b { color: #fff; } .course[aria-pressed="true"] span { color: #ecd9a8; }
+
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; margin: 14px 0 6px; }
+  .papers { display: flex; gap: 8px; flex-wrap: wrap; }
+  .paper { border: 1px dashed #b9a7ad; background: var(--linen); border-radius: 8px; padding: 6px 10px; font-family: var(--mono); font-size: 13px; color: var(--ink); }
+  .paper:hover { background: #e9dfe3; }
+  .none { color: var(--muted); font-style: italic; font-size: 14px; }
+  textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; resize: vertical; background: #fff; color: var(--ink); }
+  #question { min-height: 74px; font-family: var(--mono); font-size: 14px; }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .primary { background: var(--wine); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; }
+  .primary:hover { background: var(--wine-dark); }
+  .secondary { background: #fff; color: var(--wine); border: 1px solid var(--wine); border-radius: 10px; padding: 9px 16px; font-weight: 700; }
+  .secondary:hover { background: var(--linen); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .note { font-size: 13px; color: var(--muted); }
+
+  .ticker { margin-top: 16px; border-radius: 10px; background: var(--ink); color: #f3eef0; padding: 12px 14px; font-family: var(--mono); font-size: 13px; max-height: 190px; overflow-y: auto; }
+  .ticker .row { padding: 2px 0; } .ticker .write { color: #f0cf86; } .ticker .wine { color: #f2a7b3; } .ticker .said { color: #b9aab0; }
+  .ticker .clock { color: var(--gold); font-weight: 700; }
+
+  .answer { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px 12px; background: #fff; }
+  .answer .who { display: flex; align-items: center; gap: 10px; margin: 12px 0 2px; }
+  .answer .who b { font-family: var(--serif); color: var(--wine); }
+  .tag { font-size: 12px; border-radius: 999px; padding: 2px 9px; background: var(--linen); color: var(--muted); }
+  .answer p { margin: 9px 0; line-height: 1.5; } .answer ul { margin: 6px 0 10px; padding-left: 22px; } .answer li { margin: 5px 0; line-height: 1.45; }
+  .cite { font-family: var(--mono); font-size: 12px; border: 0; background: #f6ead0; color: #6a4b0c; border-radius: 6px; padding: 1px 6px; margin: 0 1px; }
+  .cite:hover { background: var(--gold); color: #fff; }
+  .error { margin-top: 14px; background: var(--red-bg); color: var(--red); border-radius: 10px; padding: 10px 14px; }
+
+  /* the notebook (right) */
+  .summary { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .book { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 0; flex: 1; }
+  .files { border-right: 1px solid var(--line); overflow-y: auto; padding: 12px 10px; }
+  .folder { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin: 10px 8px 4px; }
+  .file { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; border: 0; background: transparent; text-align: left; padding: 6px 8px; border-radius: 8px; font-family: var(--mono); font-size: 13px; color: var(--ink); }
+  .file:hover { background: var(--linen); } .file[aria-current="true"] { background: var(--wine); color: #fff; }
+  .badge { font-family: var(--sans); font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
+  .badge.new { background: var(--green-bg); color: var(--green); } .badge.changed { background: #f6ead0; color: #6a4b0c; }
+  .page { overflow-y: auto; padding: 16px 20px 22px; background: repeating-linear-gradient(#fff, #fff 27px, #f1e9ec 28px); }
+  .page h3 { font-family: var(--mono); font-size: 15px; margin: 0 0 12px; color: var(--wine); }
+  .line { font-family: var(--mono); font-size: 13.5px; line-height: 28px; white-space: pre-wrap; word-break: break-word; padding: 0 6px; border-radius: 4px; }
+  .line.add { background: var(--green-bg); color: #24461a; } .line.del { background: var(--red-bg); color: #7d1f26; text-decoration: line-through; }
+  .empty { color: var(--muted); font-style: italic; padding: 24px 8px; }
+
+  dialog { border: 0; border-radius: 12px; padding: 0; max-width: 720px; width: 90%; box-shadow: 0 10px 40px #0006; }
+  dialog::backdrop { background: #2a1a1f99; }
+  dialog header { padding: 12px 18px; } dialog header h1 { font-size: 16px; font-family: var(--mono); }
+  dialog pre { margin: 0; padding: 18px; white-space: pre-wrap; font-family: var(--mono); font-size: 14px; max-height: 60vh; overflow-y: auto; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; height: auto; } .book { grid-template-columns: 1fr; } .files { border-right: 0; border-bottom: 1px solid var(--line); max-height: 220px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="glass" aria-hidden="true">🍷</div>
+  <div>
+    <h1>Vinnie</h1>
+    <p>The colleague who remembers dinner · Agents of Chaos</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="ghost" id="reset" title="Start again with an empty notebook">New empty notebook</button>
+</header>
+
+<main>
+  <section aria-label="The table">
+    <div class="pane-head">
+      <div class="kicker">The table</div>
+      <h2>Ask Vinnie</h2>
+      <div class="courses" id="courses" role="group" aria-label="Sessions"></div>
+    </div>
+    <div class="scroll">
+      <div class="label">Papers on the table</div>
+      <div class="papers" id="papers"></div>
+      <div class="label"><label for="question">Your question</label></div>
+      <textarea id="question" spellcheck="false"></textarea>
+      <div class="actions">
+        <button class="primary" id="ask">Ask Vinnie live</button>
+        <button class="secondary" id="replay">Replay saved answer</button>
+        <span class="note" id="hint">Live takes a minute or two. Replay is instant.</span>
+      </div>
+      <div class="ticker" id="ticker" hidden aria-live="polite"></div>
+      <div id="error" class="error" hidden role="alert"></div>
+      <div id="answer"></div>
+    </div>
+  </section>
+
+  <section aria-label="Vinnie's notebook">
+    <div class="pane-head">
+      <div class="kicker">The notebook</div>
+      <h2>What Vinnie remembers</h2>
+      <div class="summary" id="summary">Loading…</div>
+    </div>
+    <div class="book">
+      <div class="files" id="files"></div>
+      <div class="page" id="page"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="doc">
+  <header><h1 id="doc-name"></h1><div class="spacer"></div><button class="ghost" id="doc-close">Close</button></header>
+  <pre id="doc-text"></pre>
+</dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { presets: [], current: null, notebook: {}, before: null, selected: null, busy: false };
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function api(path, options) {
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || response.statusText);
+  return data;
+}
+
+// ── Left: sessions, papers, question ───────────────────────────────────────
+function renderCourses() {
+  $("courses").innerHTML = "";
+  state.presets.forEach((preset) => {
+    const button = document.createElement("button");
+    button.className = "course";
+    button.setAttribute("aria-pressed", String(preset === state.current));
+    button.innerHTML = `<b>${esc(preset.name)}</b><span>${esc(preset.hint)}</span>`;
+    button.onclick = () => choose(preset);
+    $("courses").appendChild(button);
+  });
+}
+
+function choose(preset) {
+  state.current = preset;
+  $("question").value = preset.question;
+  renderCourses();
+  $("papers").innerHTML = "";
+  if (!preset.documents.length) $("papers").innerHTML = '<span class="none">No new documents this time.</span>';
+  preset.documents.forEach((doc) => {
+    const button = document.createElement("button");
+    button.className = "paper";
+    button.textContent = "📄 " + doc.name;
+    button.onclick = () => { $("doc-name").textContent = doc.name; $("doc-text").textContent = doc.text; $("doc").showModal(); };
+    $("papers").appendChild(button);
+  });
+  $("replay").disabled = state.busy || !preset.has_replay;
+}
+
+function setBusy(busy) {
+  state.busy = busy;
+  $("ask").disabled = busy; $("reset").disabled = busy;
+  $("replay").disabled = busy || !(state.current && state.current.has_replay);
+}
+
+function showError(message) { $("error").textContent = message; $("error").hidden = false; }
+
+// ── Answer rendering: small, safe Markdown plus clickable notebook citations ─
+function inline(text) {
+  let html = esc(text);
+  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  html = html.replace(/\[([a-z0-9_\-\/.]+\.md(?:,\s*[a-z0-9_\-\/.]+\.md)*)\]/gi, (_, list) =>
+    list.split(/,\s*/).map((p) => `<button class="cite" data-path="${p}">${p}</button>`).join(" "));
+  return html;
+}
+function markdown(text) {
+  const out = []; let list = false;
+  text.split("\n").forEach((raw) => {
+    const line = raw.trim();
+    const bullet = line.match(/^[-*]\s+(.*)$/);
+    if (bullet) { if (!list) { out.push("<ul>"); list = true; } out.push(`<li>${inline(bullet[1])}</li>`); return; }
+    if (list) { out.push("</ul>"); list = false; }
+    if (line) out.push(`<p>${inline(line.replace(/^#+\s*/, ""))}</p>`);
+  });
+  if (list) out.push("</ul>");
+  return out.join("");
+}
+function showAnswer(answer, tag) {
+  $("answer").innerHTML = `<div class="answer"><div class="who"><b>Vinnie</b><span class="tag">${esc(tag)}</span></div>${markdown(answer)}</div>`;
+  $("answer").querySelectorAll(".cite").forEach((button) => {
+    button.onclick = () => openFile("/" + button.dataset.path.replace(/^\//, ""));
+  });
+}
+
+// ── Right: notebook, with what changed in the last session ─────────────────
+function status(path) {
+  if (!state.before) return "";
+  if (!(path in state.before)) return "new";
+  return state.before[path] !== state.notebook[path] ? "changed" : "";
+}
+function renderNotebook() {
+  const paths = Object.keys(state.notebook).sort();
+  const fresh = paths.filter((p) => status(p) === "new").length;
+  const changed = paths.filter((p) => status(p) === "changed").length;
+  $("summary").textContent = !paths.length ? "Empty. Vinnie has not learned anything yet."
+    : state.before ? `${paths.length} files · last session: ${fresh} new, ${changed} changed`
+    : `${paths.length} files`;
+  $("files").innerHTML = "";
+  if (!paths.length) { $("page").innerHTML = '<div class="empty">The notebook is empty. Ask Session 1 to fill it.</div>'; return; }
+  const groups = {};
+  paths.forEach((p) => { const parts = p.split("/").filter(Boolean); (groups[parts.length > 1 ? parts[0] : "notes"] ||= []).push(p); });
+  Object.keys(groups).sort().forEach((folder) => {
+    const title = document.createElement("div"); title.className = "folder"; title.textContent = folder; $("files").appendChild(title);
+    groups[folder].forEach((p) => {
+      const button = document.createElement("button");
+      button.className = "file"; button.setAttribute("aria-current", String(p === state.selected));
+      const mark = status(p);
+      button.innerHTML = `<span>${esc(p.split("/").pop())}</span>${mark ? `<span class="badge ${mark}">${mark === "new" ? "new" : "updated"}</span>` : ""}`;
+      button.onclick = () => openFile(p);
+      $("files").appendChild(button);
+    });
+  });
+  if (!state.selected || !(state.selected in state.notebook)) {
+    const person = (p) => p.startsWith("/people/");   // a person's page shows a change best
+    state.selected = paths.find((p) => status(p) === "changed" && person(p)) || paths.find((p) => status(p) === "changed")
+      || paths.find((p) => status(p) === "new" && person(p)) || paths.find((p) => status(p) === "new") || paths[0];
+    renderNotebook(); return;
+  }
+  renderPage();
+}
+function diffLines(before, after) {            // longest common subsequence, files are small
+  const a = before.split("\n"), b = after.split("\n");
+  const t = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
+    t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const rows = []; let i = 0, j = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { rows.push(["", a[i]]); i++; j++; }
+    else if (t[i + 1][j] >= t[i][j + 1]) rows.push(["del", a[i++]]);
+    else rows.push(["add", b[j++]]);
+  }
+  while (i < a.length) rows.push(["del", a[i++]]);
+  while (j < b.length) rows.push(["add", b[j++]]);
+  return rows;
+}
+function renderPage() {
+  const path = state.selected, text = state.notebook[path] || "";
+  const mark = status(path);
+  const rows = mark === "changed" ? diffLines(state.before[path], text)
+    : text.split("\n").map((line) => [mark === "new" ? "add" : "", line]);
+  $("page").innerHTML = `<h3>${esc(path.replace(/^\//, ""))}</h3>` +
+    rows.filter(([, line]) => line.trim()).map(([kind, line]) => `<div class="line ${kind}">${esc(line)}</div>`).join("");
+}
+function openFile(path) {
+  if (!(path in state.notebook)) { showError(`Vinnie cited ${path.slice(1)}, but that file is not in the notebook.`); return; }
+  state.selected = path; renderNotebook();
+}
+
+// ── Asking ─────────────────────────────────────────────────────────────────
+function tickerRow(html, kind) {
+  const row = document.createElement("div"); row.className = "row " + (kind || ""); row.innerHTML = html;
+  $("ticker").appendChild(row); $("ticker").scrollTop = $("ticker").scrollHeight;
+}
+function describe(event) {
+  if (event.kind === "started") return ["Vinnie sits down and opens a new session…"];
+  if (event.kind === "wine") return [`🍷 checks the wine list: ${esc(event.input.dish || "")}, up to $${event.input.max_price} → ${esc(event.bottles.slice(0, 3).join(", ") || "nothing")}`, "wine"];
+  if (event.kind === "memory") {
+    const file = (event.target.match(/vinnie-notebook\/([\w\-\/.]+\.md)/) || [])[1];
+    if (/write|edit/.test(event.name)) return [`✎ writes ${esc(file || "his notebook")}`, "write"];
+    return [`📖 reads ${esc(file || "his notebook")}`];
+  }
+  if (event.kind === "text") return [`“${esc(event.text.trim().slice(0, 140))}${event.text.length > 140 ? "…" : ""}”`, "said"];
+  return null;
+}
+async function askLive() {
+  const question = $("question").value.trim();
+  if (!question) { showError("Type a question first."); return; }
+  $("error").hidden = true; $("answer").innerHTML = ""; $("ticker").innerHTML = ""; $("ticker").hidden = false;
+  setBusy(true);
+  const started = Date.now();
+  const clock = document.createElement("div"); clock.className = "row clock"; $("ticker").appendChild(clock);
+  const timer = setInterval(() => {
+    const s = Math.floor((Date.now() - started) / 1000);
+    clock.textContent = `Working… ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }, 500);
+  try {
+    const response = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, documents: state.current ? state.current.documents : [] }) });
+    if (!response.ok) throw new Error((await response.json()).error || response.statusText);
+    const reader = response.body.getReader(), decoder = new TextDecoder();
+    let buffer = "", finished = false;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let cut;
+      while ((cut = buffer.indexOf("\n\n")) >= 0) {
+        const chunk = buffer.slice(0, cut); buffer = buffer.slice(cut + 2);
+        if (!chunk.startsWith("data: ")) continue;
+        const event = JSON.parse(chunk.slice(6));
+        if (event.kind === "done") {
+          finished = true;
+          state.before = event.notebook_before; state.notebook = event.notebook_after; state.selected = null;
+          showAnswer(event.answer || "(Vinnie returned no text.)", "live session");
+          renderNotebook();
+        } else if (event.kind === "error") { throw new Error(event.message); }
+        else { const row = describe(event); if (row) tickerRow(row[0], row[1]); }
+      }
+    }
+    if (!finished) throw new Error("The connection closed before Vinnie finished.");
+  } catch (err) { showError(err.message); }
+  finally { clearInterval(timer); clock.textContent = clock.textContent.replace("Working…", "Done in"); setBusy(false); }
+}
+async function replay() {
+  if (!state.current) return;
+  $("error").hidden = true; $("ticker").hidden = true;
+  try {
+    const saved = await api("/api/replay/" + state.current.label);
+    state.before = saved.notebook_before; state.notebook = saved.notebook_after; state.selected = null;
+    showAnswer(saved.answer, "replayed from a saved run");
+    renderNotebook();
+  } catch (err) { showError(err.message); }
+}
+async function resetNotebook() {
+  if (!confirm("Start again with a new, empty notebook? The current one is kept in the workspace but Vinnie will no longer use it.")) return;
+  setBusy(true); $("error").hidden = true;
+  try {
+    const data = await api("/api/reset", { method: "POST" });
+    state.notebook = data.notebook; state.before = null; state.selected = null; $("answer").innerHTML = ""; $("ticker").hidden = true;
+    renderNotebook();
+  } catch (err) { showError(err.message); }
+  finally { setBusy(false); }
+}
+
+$("ask").onclick = askLive; $("replay").onclick = replay; $("reset").onclick = resetNotebook;
+$("doc-close").onclick = () => $("doc").close();
+
+(async () => {
+  try {
+    const data = await api("/api/state");
+    state.presets = data.presets; state.notebook = data.notebook;
+    choose(state.presets[0]); renderNotebook();
+  } catch (err) { showError(err.message); $("summary").textContent = "Could not load the notebook."; }
+})();
+</script>
+</body>
+</html>

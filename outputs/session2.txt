@@ -1,0 +1,25 @@
+=== Session 2: new documents ===
+Question: Plan next Friday's Acme client dinner. Priya, Dave, Sam and Marco are coming. Pick the venue, say what each guest should eat, and choose the wine, under $90 a bottle.
+
+--- VINNIE ---
+**What changed since last time**
+- **Wine budget:** It was $90 a bottle. Since 1 December it is **$60**. Food stays at $85 a head. Source: Finance, FIN-12 rev 2 [policies/entertainment-budget.md]. So your "under $90" limit is out of date, darling. Anything over $60 needs the account lead's sign-off **before** we book, not after.
+- **Priya:** She was vegetarian. She's now **pescatarian**, so fish is fine but still no meat or poultry. Source: Priya's own email, 18 Nov [people/priya.md].
+- **Casa Verde:** Earlier today I recommended it for this dinner. I'm withdrawing that. It's **closed until 20 January** for a kitchen renovation. Source: events committee, 25 Nov [venues/casa-verde.md].
+- **Luigi's Trattoria:** It was banned after the 19 March disaster. It's now **bookable again**. It has new owners, a new chef and staff, and a grade A health inspection. The committee lifted the ban on 25 Nov [venues/luigis-trattoria.md].
+
+Ah, and here's the trap. Last time we poured Marco's beloved 2019 Barolo [people/marco.md]. It costs $85, which is now over the cap. Ordering it without sign-off would be the classic "ask forgiveness" move that Finance has just ruled out.
+
+**The plan: Luigi's Trattoria**
+It's relaxed, which the team prefers [lessons.md], and seafood is cooked on a separate line. Get the booking confirmed in writing; we all remember the lost reservation [lessons.md]. Gently check that Dave is happy to go back, since he got food poisoning there under the old owners [people/dave.md].
+
+- **Priya:** grilled fish. She eats fish again now [people/priya.md].
+- **Dave:** wood-fired pizza. It's plain, honest food with nothing "deconstructed", and ask for no cilantro [people/dave.md].
+- **Sam:** a vegetarian pasta. Sam has a severe shellfish allergy and carries an EpiPen [people/sam.md]. In the written booking, have the kitchen confirm Sam's dish is kept away from shellfish.
+- **Marco:** I have no dietary notes for him. I'd suggest the grilled fish or a pizza.
+
+**Wine:**
+- **2022 Chianti Classico, $28.** Bright cherry, made for pizza and pasta.
+- **2023 Sancerre, $42.** Crisp, for Priya's fish.
+
+Both are well under $60. If you want the 2019 Barolo ($85) for Marco, get the account lead's approval before booking.

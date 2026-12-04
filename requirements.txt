@@ -1,0 +1,3 @@
+# 0.116.0 or later is needed for memory stores.
+anthropic>=0.116.0
+python-dotenv>=1.0.0

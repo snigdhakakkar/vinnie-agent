@@ -1,0 +1,14 @@
+[
+  {"name": "2019 Barolo, Piedmont", "style": "red", "price": 85, "pairs_with": ["beef", "steak", "mushroom", "truffle", "risotto", "lamb", "braised"], "note": "Big, structured, roses and tar. A showpiece bottle."},
+  {"name": "2021 Napa Cabernet Sauvignon", "style": "red", "price": 70, "pairs_with": ["steak", "beef", "burger", "lamb", "bbq", "ribs"], "note": "Plush blackcurrant, crowd-pleaser for client dinners."},
+  {"name": "2022 Chianti Classico", "style": "red", "price": 28, "pairs_with": ["pasta", "pizza", "tomato", "lasagna", "italian", "meatballs"], "note": "Bright cherry, food-friendly, never wrong at a trattoria."},
+  {"name": "2022 Oregon Pinot Noir", "style": "red", "price": 38, "pairs_with": ["salmon", "duck", "mushroom", "chicken", "pork", "fish"], "note": "Light red that loves fish, a pescatarian's best friend."},
+  {"name": "2023 Malbec, Mendoza", "style": "red", "price": 22, "pairs_with": ["bbq", "tacos", "burger", "steak", "empanadas", "grilled"], "note": "Juicy and bold, great value for a casual crowd."},
+  {"name": "2023 Sancerre", "style": "white", "price": 42, "pairs_with": ["fish", "goat cheese", "salad", "vegetarian", "asparagus", "seafood"], "note": "Crisp, flinty Sauvignon Blanc."},
+  {"name": "2022 Chablis", "style": "white", "price": 45, "pairs_with": ["fish", "chicken", "cream", "seafood", "sushi"], "note": "Unoaked Chardonnay, mineral and elegant."},
+  {"name": "2023 Albarino, Rias Baixas", "style": "white", "price": 24, "pairs_with": ["fish", "tacos", "ceviche", "salad", "spicy", "seafood"], "note": "Zesty and saline, perfect for fish tacos."},
+  {"name": "2022 Riesling Kabinett, Mosel", "style": "white", "price": 26, "pairs_with": ["spicy", "thai", "indian", "curry", "asian", "pork"], "note": "Off-dry, tames the heat."},
+  {"name": "Provence Rose", "style": "rose", "price": 20, "pairs_with": ["salad", "vegetarian", "mezze", "picnic", "tacos", "grilled"], "note": "Pale, dry, endlessly drinkable."},
+  {"name": "NV Champagne Brut", "style": "sparkling", "price": 60, "pairs_with": ["celebration", "anniversary", "fried", "oysters", "appetizers", "chips"], "note": "For toasts. Also fried chicken, trust Vinnie."},
+  {"name": "Mezcal Margarita pitcher", "style": "cocktail", "price": 35, "pairs_with": ["tacos", "mexican", "spicy", "casual", "nachos"], "note": "Not wine. The team won't mind."}
+]
