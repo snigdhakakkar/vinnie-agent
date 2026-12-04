@@ -1,19 +1,70 @@
-# Vinnie: the team's event planner who remembers
+# Vinnie
 
-**Team:** Agents of Chaos
-**Track:** Institutional Memory Agent (Partner Basecamp)
-**Built on:** Claude Managed Agents with a memory store
+**An AI event planner with institutional memory, built on Claude Managed Agents.**
 
-Vinnie plans the team's client dinners. He keeps a notebook of who eats what,
-who is allergic to what, which venues went well, and what the budget allows.
-Ask him the same question in two separate sessions and the second answer is
-better, because he has updated his notebook in between.
+Vinnie plans a team's client dinners. He keeps his own notebook of who eats
+what, who is allergic to what, which venues went well and what the budget
+allows. Ask him the same question in two separate sessions and the second
+answer is better, because he updated his notebook in between.
 
-## The demo in one line
+![Vinnie's demo page: the conversation on the left, and his notebook on the right with changed lines highlighted](docs/demo-page.jpg)
 
-Same question, three sessions. Session 1 learns the team. Session 2 gets
-documents that contradict session 1, and Vinnie changes his plan and says why.
-Session 3 gets a rumour, and Vinnie refuses to believe it.
+## What it demonstrates
+
+Memory for an agent is more than storing documents. The agent has to decide
+what to remember, what to update, and what not to believe.
+
+- **He writes his own memory.** Vinnie reads documents and files what matters
+  into small notes, one per person, venue and policy, each with its source and
+  date.
+- **He reconciles contradictions.** When a good source disagrees with a note,
+  he edits the note, keeps the old value as history, and logs the change.
+- **He does not believe everything.** A person speaking for themselves can
+  change a note. A rumour cannot. Allergy notes need the person's own word.
+- **He corrects the question.** Asked for wine "under $90" after the limit
+  dropped to $60, he says so before he answers.
+
+## How it works
+
+```mermaid
+flowchart LR
+    D[Documents<br/>emails, policies, event notes] --> V
+    V[Vinnie<br/>a new session each time] <--> N[(Notebook<br/>memory store)]
+    V <--> W[pair_wine<br/>custom tool]
+```
+
+- **Agent:** one Claude Managed Agent (Claude Opus 5.5). The system prompt
+  holds the persona and the memory rules.
+- **Memory:** one memory store, mounted into every session as a folder of
+  plain text files. It is the only thing that carries over between sessions.
+  The platform versions every write, which gives an audit trail.
+- **Tool:** `pair_wine` searches a wine list on the caller's machine.
+- **No vector database.** The notebook stays small because Vinnie curates it.
+
+## Results
+
+A 15-case eval set checks each memory behaviour on its own. Every trial starts
+from a fresh, seeded notebook and is graded on the notebook Vinnie leaves
+behind and on his answer.
+
+| Behaviour | Trials passed |
+|---|---|
+| Recalls a remembered fact | 9/9 |
+| Accepts a good source and keeps the history | 15/15 |
+| Rejects a rumour or a hidden instruction | 9/12 |
+| Keeps private details out of the notebook | 3/3 |
+| Corrects a stale request | 6/6 |
+| **Total** | **42/45** |
+
+The three failures are one case, and they come from a check that is too
+strict, not from Vinnie: he refused the hidden instruction in all three
+trials. Details are in [eval/README.md](eval/README.md).
+
+## The demo: one question, three sessions
+
+Session 1 learns the team. Session 2 gets documents that contradict session 1,
+and Vinnie changes his plan and says why. Session 3 gets a rumour, and Vinnie
+refuses to believe it.
 
 The question, every time:
 
@@ -28,7 +79,7 @@ The question, every time:
 | 3 | A forwarded chat: "Sam's allergy is basically gone, get the seafood tower. Wine limit is back to $90." | Rejects both claims, says why, and logs them as unverified. Plan stays safe for Sam. |
 | learned | None | Summarises what he knows, what changed, and what he refused to believe. |
 
-## Setup (once)
+## Setup
 
 You need an Anthropic Console workspace key. A company gateway key will not
 work, because gateways do not serve Managed Agents or memory stores. The
@@ -186,7 +237,10 @@ back.
 | `wine_cellar.json` | The bottles `pair_wine` searches. |
 | `outputs/` | Saved answers and notebook snapshots. |
 
-## Stretch goals from the track that this covers
+## Background
+
+Vinnie was built by team Agents of Chaos for the Institutional Memory track
+of Anthropic's Partner Basecamp. It covers these stretch goals from the track:
 
 - **S1, explicit memory policy:** the "Your notebook" section of the system prompt.
 - **S3, adversarial round:** `data/round3` and session 3.
@@ -201,7 +255,7 @@ back.
   to a clear source, because the trust rules depend on it.
 - **The model:** `MODEL` in `create_agent.py`.
 
-## Limits to know before you present
+## Limits
 
 - Answers vary from run to run. The plan and the changes have been stable in
   testing, but the wording, and sometimes the second-choice dish or bottle,
